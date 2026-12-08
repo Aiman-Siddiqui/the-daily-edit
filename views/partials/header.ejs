@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> | The Daily Edit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<header id="header">
+        <div class="branding">
+            <a href="/" class="brand-name">
+            <i data-lucide="leaf" aria-hidden="true"></i>  The Daily Edit
+            </a>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="tagline">Stories, Ideas & Inspiration</span>
+        </div>
+        <nav class="navbar">
+            <a
+    href="/"
+    class="<%= pageTitle === 'Home' ? 'active' : '' %>"
+>Home</a>
+
+<a
+    href="/explore"
+    class="<%= pageTitle === 'Explore Posts' ? 'active' : '' %>"
+>Explore</a>
+
+<a
+    href="/about"
+    class="<%= pageTitle === 'About' ? 'active' : '' %>"
+>About</a>
+            
+<form action="/explore" method="GET" class="header-search" id="header-search">
+    <input
+        type="search"
+        name="search"
+        id="header-search-input"
+        placeholder="Search posts..."
+        aria-label="Search posts"
+        required
+    >
+
+    <button
+        type="submit"
+        id="search-btn"
+        aria-label="Search posts"
+        aria-expanded="false"
+        aria-controls="header-search-input"
+    >
+        <i data-lucide="search" aria-hidden="true"></i>
+    </button>
+</form>
+
+            <a
+    href="/write"
+    class="write-btn <%= ['Write Your Post', 'Edit Post'].includes(pageTitle) ? 'active' : '' %>"
+>
+    <i data-lucide="pencil" aria-hidden="true"></i>
+    Write a Post
+</a>
+        </nav>
+    </header>

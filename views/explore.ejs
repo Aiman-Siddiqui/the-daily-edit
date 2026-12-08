@@ -1,0 +1,76 @@
+
+<%- include("partials/header.ejs") %>
+
+<main class="explore-page">
+    <div class="page-intro">
+        <span class="page-kicker">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            SOMETHING WORTH DISCOVERING
+        </span>
+
+        <h1>Explore Posts</h1>
+        <p>Discover fresh ideas, inspiring thoughts, and stories worth sharing.</p>
+    </div>
+
+    <form action="/explore" method="GET" class="explore-search">
+        <% if (category) { %>
+            <input type="hidden" name="category" value="<%= category %>">
+        <% } %>
+
+        <input
+            type="search"
+            name="search"
+            value="<%= search %>"
+            placeholder="Search posts..."
+            aria-label="Search posts"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <% if (category || search) { %>
+        <p class="filter-summary">
+            Results
+            <% if (category) { %>
+                in <strong><%= category %></strong>
+            <% } %>
+            <% if (search) { %>
+                for "<%= search %>"
+            <% } %>
+            — <%= filteredPosts.length %> found
+        </p>
+
+        <a href="/explore" class="clear-filters">Clear filters</a>
+    <% } %>
+
+    <div class="explore-grid">
+        <% if (filteredPosts.length > 0) { %>
+            <% filteredPosts.forEach((post) => { %>
+                <article class="story-card">
+                    <a href="/posts/<%= post.id %>" class="story-link">
+                        <img src="<%= post.image %>" alt="Cover for <%= post.title %>">
+
+                        <div class="story-content">
+                            <p class="latest-category"><%= post.category %></p>
+                            <h3><%= post.title %></h3>
+                            <p class="post-author">Written by <%= post.author %></p>
+                            <p class="post-excerpt">
+                                <%= post.content.length > 140
+                                    ? post.content.slice(0, 140) + "..."
+                                    : post.content %>
+                            </p>
+
+                            <span class="read-more">
+                                Read More
+                                <i data-lucide="arrow-right" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+            <% }); %>
+        <% } else { %>
+            <p>No posts found. Try a different search or category.</p>
+        <% } %>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

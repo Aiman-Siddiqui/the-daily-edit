@@ -1,0 +1,62 @@
+
+<%- include("partials/header.ejs") %>
+
+<main class="post-page">
+
+    <a href="/explore" class="back-to-posts">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        Back to All Posts
+    </a>
+
+    <article class="post-detail">
+
+        <header class="post-detail-header">
+            <span class="post-detail-category">
+                <%= post.category %>
+            </span>
+
+            <h1><%= post.title %></h1>
+
+            <p class="post-detail-author">
+                Written by <strong><%= post.author %></strong>
+            </p>
+        </header>
+
+        <img
+            class="post-cover"
+            src="<%= post.image %>"
+            alt="Cover image for <%= post.title %>"
+        >
+
+        <div class="post-body">
+            <p><%= post.content %></p>
+        </div>
+
+        <div class="post-actions">
+
+            <a
+                href="/posts/<%= post.id %>/edit"
+                class="edit-post-btn"
+            >
+                <i data-lucide="pencil" aria-hidden="true"></i>
+                Edit Post
+            </a>
+
+            <form
+                action="/posts/<%= post.id %>/delete"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this post?');"
+            >
+                <button type="submit" class="delete-post-btn">
+                    <i data-lucide="trash-2" aria-hidden="true"></i>
+                    Delete Post
+                </button>
+            </form>
+
+        </div>
+
+    </article>
+
+</main>
+
+<%- include("partials/footer.ejs") %>

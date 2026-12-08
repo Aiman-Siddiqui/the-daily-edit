@@ -1,0 +1,20 @@
+{
+  "name": "blogapp",
+  "version": "1.0.0",
+  "description": "A blogging application featuring CRUD operations, image uploads, category filtering, and server-side rendering",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+},
+  "keywords": [],
+  "author": "Aiman Siddiqui",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

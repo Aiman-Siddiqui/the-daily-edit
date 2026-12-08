@@ -1,0 +1,78 @@
+    <%- include("partials/header.ejs") %>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-label">
+                    <i data-lucide="sun" aria-hidden="true"></i> 
+                    <span>A LITTLE SPACE FOR BIG IDEAS</span>
+                </div>
+                <h1 class="hero-heading">Posts worth slowing down for</h1>
+                <p class="hero-desc">A cozy corner for curious minds. Read something wonderful, share what inspires you, and find your next favorite idea.</p>
+                <div class="hero-links">
+                    <a href="/explore" class="explore-link"><i data-lucide="book-open" aria-hidden="true"></i>Explore Posts</a>
+                    <a href="/write" class="write-link"><i data-lucide="feather" aria-hidden="true"></i>Start Writing</a>
+                </div>
+            </div>
+            <div class="hero-image"><img src="/images/hero-morning.jpg" alt="A cup of espresso resting on a book beside a leafy green plant"></div>
+        </section>
+        <section class="categories">
+            <nav class="category-nav">
+                <a href="/explore?category=reading"><i data-lucide="book-open" aria-hidden="true"></i>Reading</a>
+                <a href="/explore?category=technology"><i data-lucide="laptop" aria-hidden="true"></i>Technology</a>
+                <a href="/explore?category=lifestyle"><i data-lucide="coffee" aria-hidden="true"></i>LifeStyle</a>
+                <a href="/explore?category=wellness"><i data-lucide="leaf" aria-hidden="true"></i>Wellness</a>
+                <a href="/explore?category=travel"><i data-lucide="plane" aria-hidden="true"></i>Travel</a>
+                <a href="/explore?category=food"><i data-lucide="utensils" aria-hidden="true"></i>Food</a>
+                <a href="/explore?category=hobbies"><i data-lucide="palette" aria-hidden="true"></i>Hobbies</a>
+            </nav>
+        </section>
+        <section class="stories-section">
+            <div class="featured-story">
+                <% if (featuredPost) { %>
+                    <a href="/posts/<%= featuredPost.id%>" class="featured-link">
+                    <div class="featured-image">
+                    <img src="<%= featuredPost.image %>" alt="Featured Story image">
+                    <span class="featured-badge"><i data-lucide="star"></i>FEATURED STORY</span>
+                </div>
+                <div class="featured-content">
+                    <p class="featured-category"><%= featuredPost.category %></p>
+                    <h2><%= featuredPost.title %></h2>
+                    <p class="post-excerpt"><%= featuredPost.content.length > 200 ? featuredPost.content.slice(0, 200) + "...." : featuredPost.content %></p>
+                    <p class="post-author"><span>Written By:</span> <%= featuredPost.author %></p>
+                    <span class="read-more">Read More<i data-lucide="arrow-right" aria-hidden="true"></i></span>
+
+                </div>
+                </a>
+                <% } else { %>
+                        <p>No stories published yet.</p>
+               <% } %>
+            </div>
+            <div class="latest-stories">
+                <h2 class="latest-heading">Latest Stories<i data-lucide="sparkles" aria-hidden="true"></i></h2>
+                <div class="stories-grid">
+                    <% if (latestPosts.length > 0) { %>
+                        <% latestPosts.forEach((post) => { %>
+                        <article class="story-card">
+                            <a href="/posts/<%= post.id %>" class="story-link">
+                            <img src="<%= post.image %>" alt="latest Story image">
+                            <div class="story-content">
+                                <h3><%= post.title %></h3>
+                                <p class="latest-category"><%= post.category %></p>
+                                <p class="post-author"><span>Written By:</span> <%= post.author %></p>
+                                <p class="post-excerpt"><%= post.content.length > 200 ? post.content.slice(0, 200) + "...." : post.content %></p>
+                                <span class="read-more">Read More<i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                            </div>
+                            </a>
+                        </article>
+                    <% }); %>
+                    <% } else { %>
+                        <p>No stories published yet.</p>
+                   <% } %>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+ 

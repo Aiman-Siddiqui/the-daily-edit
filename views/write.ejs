@@ -1,0 +1,105 @@
+  <%- include("partials/header.ejs") %>
+  <main class="write-page">
+    <section class="write-intro">
+      <div class="write-kicker">
+        <i data-lucide="pencil" aria-hidden="true"></i>
+        <span>YOUR CREATIVE CORNER</span>
+      </div>
+       <h1 class="write-title">Write Your Post</h1>
+       <p class="write-tagline">
+          Share your thoughts, ideas, and little moments that matter.
+        </p>
+    </section>
+
+   <section class="write-form-section">
+    <form action="/posts" method="POST" enctype="multipart/form-data" class="write-form">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          minlength="5"
+          maxlength="100"
+          placeholder="Give your post a beautiful title..."
+          required
+        >
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input
+            type="text"
+            id="author"
+            name="author"
+            minlength="2"
+            maxlength="50"
+            placeholder="Your name"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select name="category" id="category" required>
+            <option value="">Choose a category</option>
+            <option value="reading">Reading</option>
+            <option value="technology">Technology</option>
+            <option value="lifestyle">Lifestyle</option>
+            <option value="wellness">Wellness</option>
+            <option value="travel">Travel</option>
+            <option value="food">Food</option>
+            <option value="hobbies">Hobbies</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Your Post</label>
+        <textarea
+          name="content"
+          id="content"
+          minlength="30"
+          maxlength="10000"
+          rows="8"
+          placeholder="Let your thoughts flow..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Cover Image URL</label>
+        <input
+          type="text"
+          id="image"
+          name="image"
+          placeholder="Image URL or https://example.com/photo.jpg"
+        >
+      </div>
+      <div class="form-group">
+    <label for="imageFile">Or Upload a Cover Image</label>
+
+    <input
+        type="file"
+        id="imageFile"
+        name="imageFile"
+        accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif"
+    >
+
+    <small>JPG, PNG, WEBP, or GIF. Maximum 5 MB.</small>
+</div>
+
+      <button type="submit" class="publish-btn">
+        <i data-lucide="send" aria-hidden="true"></i>
+        Publish Post
+      </button>
+    </form>
+  </section>
+</main>
+  
+  
+  
+  <%- include("partials/footer.ejs") %>
+ 

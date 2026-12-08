@@ -1,0 +1,60 @@
+<footer>
+    <div class="footer-container">
+        <div class="main-footer">
+            <div class="footer-branding">
+            <i data-lucide="leaf" aria-hidden="true"></i><span>The Daily Edit</span>
+            </div>
+            <nav class="footer-nav">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+            </nav>
+        </div>
+        <div class="copyright-footer">
+            <span class="copyright-tag">&copy; <%= new Date().getFullYear() %> The Daily Edit. Made with care</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+<script>
+    const searchForm = document.querySelector("#header-search");
+    const searchBtn = document.querySelector("#search-btn");
+    const searchInput = document.querySelector("#header-search-input");
+
+    if (searchForm && searchBtn && searchInput) {
+
+        function closeSearch() {
+            searchForm.classList.remove("open");
+            searchBtn.setAttribute("aria-expanded", "false");
+        }
+
+        searchBtn.addEventListener("click", (event) => {
+            if (!searchForm.classList.contains("open")) {
+                event.preventDefault();
+
+                searchForm.classList.add("open");
+                searchBtn.setAttribute("aria-expanded", "true");
+                searchInput.focus();
+            }
+        });
+
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeSearch();
+                searchBtn.focus();
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!searchForm.contains(event.target)) {
+                closeSearch();
+            }
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<%- include("partials/header.ejs") %>
+<main class="write-page edit-page">
+    <section class="write-intro">
+      <div class="write-kicker">
+        <i data-lucide="pencil" aria-hidden="true"></i>
+        <span>MAKE A LITTLE CHANGE</span>
+      </div>
+       <h1 class="write-title">Edit Your Post</h1>
+       <p class="write-tagline">
+          Refine your thoughts and save your changes.
+        </p>
+    </section>
+
+   <section class="write-form-section">
+    <form action="/posts/<%= post.id %>/edit" method="POST" enctype="multipart/form-data" class="write-form">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          minlength="5"
+          maxlength="100"
+          placeholder="Give your post a beautiful title..."
+          value="<%= post.title %>"
+          required
+        >
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input
+            type="text"
+            id="author"
+            name="author"
+            minlength="2"
+            maxlength="50"
+            placeholder="Your name"
+            autocomplete="name"
+            value="<%= post.author %>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select name="category" id="category" required>
+            <option value="">Choose a category</option>
+            <option value="reading" <%= post.category === "reading" ? "selected" : "" %>>Reading</option>
+           <option value="technology" <%= post.category === "technology" ? "selected" : "" %>>
+    Technology
+</option>
+            <option value="lifestyle" <%= post.category === "lifestyle" ? "selected" : "" %>>Lifestyle</option>
+            <option value="wellness" <%= post.category === "wellness" ? "selected" : "" %>>Wellness</option>
+            <option value="travel" <%= post.category === "travel" ? "selected" : "" %>>Travel</option>
+            <option value="food" <%= post.category === "food" ? "selected" : "" %>>Food</option>
+            <option value="hobbies" <%= post.category === "hobbies" ? "selected" : "" %>>Hobbies</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Your Post</label>
+        <textarea
+          name="content"
+          id="content"
+          minlength="30"
+          maxlength="10000"
+          rows="8"
+          placeholder="Let your thoughts flow..."
+          required
+        ><%= post.content %></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Cover Image URL</label>
+        <input
+          type="text"
+          id="image"
+          name="image"
+          placeholder="Image URL or https://example.com/photo.jpg"
+          value="<%= post.image %>"
+        >
+      </div>
+
+      <div class="form-group">
+    <label>Current Cover Image</label>
+
+    <img
+        src="<%= post.image %>"
+        alt="Current post cover"
+        class="current-cover-preview"
+    >
+</div>
+
+      <div class="form-group">
+    <label for="imageFile">Replace Cover Image (Optional)</label>
+
+    <input
+        type="file"
+        id="imageFile"
+        name="imageFile"
+        accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif"
+    >
+
+    <small>Leave empty to keep your existing image. Maximum 5 MB.</small>
+</div>
+
+      <button type="submit" class="publish-btn">
+        <i data-lucide="send" aria-hidden="true"></i>
+        Save Changes
+      </button>
+    </form>
+  </section>
+</main>
+  
+  
+
+<%- include("partials/footer.ejs") %>
