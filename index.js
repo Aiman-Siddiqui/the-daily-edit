@@ -6,6 +6,8 @@ import { randomUUID } from "node:crypto";
 
 const app = express();
 const port = process.env.PORT || 3000;
+const demoMode = process.env.DEMO_MODE === "true";
+
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
@@ -99,6 +101,14 @@ const defaultImages = [
 ];
 
 let nextPostId = 5;
+
+app.use((req, res, next) => {
+  if (demoMode && req.method === "POST") {
+    return res.status(403).send("This is a read-only portfolio demo.");
+  }
+
+  next();
+});
 
 app.get("/", (req, res) => {
   const featuredPost = posts[posts.length - 1];
