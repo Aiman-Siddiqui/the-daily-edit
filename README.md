@@ -4,6 +4,15 @@ A responsive blogging application designed for discovering, reading, and sharing
 
 The Daily Edit combines a warm, editorial-inspired interface with server-side rendering, dynamic content management, and image upload functionality.
 
+## Live Demo
+
+[Explore The Daily Edit](https://the-daily-edit-jscr.onrender.com)
+
+The hosted application runs in read-only demo mode.
+Full CRUD functionality and image uploads are available locally.
+
+Note: Hosted on Render's free tier. The initial load may take up to a minute.
+
 ## Features
 
 - Create, read, update, and delete blog posts (CRUD)
